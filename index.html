@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sidd Lokray — Computational Neuroscience</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #fdf9f7;
+      --surface:  #f7f0ed;
+      --ink:      #2e1a16;
+      --ink-2:    #7a5a54;
+      --ink-3:    #b08a84;
+      --accent:   #9b5c52;
+      --accent-l: #c49490;
+      --accent-ll:#f5e8e6;
+      --accent-d: #7a3f36;
+      --line:     rgba(155,92,82,0.15);
+      --grid:     rgba(155,92,82,0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 52px;
+      background: rgba(253,249,247,0.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-size: 17px; font-weight: 500;
+      color: var(--accent); letter-spacing: 0.01em;
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 38px; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none; color: var(--ink-2);
+      font-size: 13px; letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      padding: 130px 52px 80px;
+      gap: 60px;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid var(--accent-l);
+      background: var(--accent-ll);
+      padding: 5px 14px; border-radius: 20px;
+      margin-bottom: 30px;
+      opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.4; transform:scale(1.5); }
+    }
+
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(44px, 5.5vw, 72px);
+      line-height: 1.08; letter-spacing: -0.01em;
+      color: var(--ink); margin-bottom: 22px;
+      opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+    }
+
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .hero-sub {
+      font-size: 15px; color: var(--ink-2); line-height: 1.85;
+      max-width: 480px; margin-bottom: 44px;
+      opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+    }
+
+    .btn {
+      display: inline-block; text-decoration: none;
+      font-size: 12px; font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 13px 28px; border-radius: 4px;
+      transition: all 0.2s; cursor: pointer; border: none;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .btn-primary:hover { background: var(--accent-d); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero right */
+    .hero-right {
+      display: flex; justify-content: center; align-items: center;
+      opacity: 0; animation: fadeIn 1s 0.8s forwards;
+    }
+
+    .orb-wrap { position: relative; width: 320px; height: 320px; }
+
+    .orb-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 1px solid var(--accent-l); opacity: 0.5;
+      animation: spin 22s linear infinite;
+    }
+    .orb-ring:nth-child(2) {
+      inset: 22px; border-color: var(--accent-ll); opacity: 0.7;
+      animation-duration: 15s; animation-direction: reverse;
+    }
+    .orb-ring:nth-child(3) {
+      inset: 52px; border-style: dashed; border-color: var(--accent);
+      opacity: 0.25; animation-duration: 9s;
+    }
+
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .orb-core {
+      position: absolute; inset: 82px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 38%, var(--accent-ll), var(--accent-l) 55%, var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 50px rgba(155,92,82,0.18), 0 0 100px rgba(155,92,82,0.08);
+    }
+
+    .orb-icon { font-size: 42px; filter: brightness(0) invert(1); opacity: 0.88; }
+
+    .eeg-wave {
+      position: absolute; bottom: -18px; left: -36px; right: -36px;
+      height: 56px; opacity: 0.35;
+    }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; padding: 100px 52px; }
+
+    .section-header { display: flex; align-items: baseline; gap: 18px; margin-bottom: 60px; }
+
+    .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-l); letter-spacing: 0.1em; }
+
+    h2 { font-family: 'Lora', serif; font-size: clamp(30px, 4vw, 46px); color: var(--ink); letter-spacing: -0.01em; }
+    h2 em { font-style: italic; color: var(--accent); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+    .about-text { max-width: 680px; }
+    .about-text p { color: var(--ink-2); line-height: 1.9; margin-bottom: 18px; font-size: 15px; }
+    .about-text p strong { color: var(--ink); font-weight: 500; }
+
+    .awards-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+
+    .award-badge {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--accent-ll); color: var(--accent-d);
+      font-size: 11px; padding: 6px 13px; border-radius: 20px;
+      letter-spacing: 0.04em; border: 1px solid var(--line);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--ink); color: #fff; }
+    #contact h2 { color: #fff; }
+    #contact h2 em { color: var(--accent-l); }
+    #contact .section-num { color: var(--accent-l); }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+    .contact-intro { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.85; margin-bottom: 38px; }
+
+    .contact-links { display: flex; flex-direction: column; }
+
+    .contact-link {
+      display: flex; align-items: center; gap: 15px;
+      text-decoration: none; color: rgba(255,255,255,0.6);
+      font-size: 13px; padding: 15px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--accent-l); }
+
+    .contact-link-icon {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+
+    .form-input, .form-textarea {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px;
+      padding: 12px 16px; border-radius: 6px; outline: none;
+      transition: border-color 0.2s; resize: none;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--accent-l); }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.18); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--ink); border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 20px 52px; display: flex; justify-content: space-between;
+      align-items: center; color: rgba(255,255,255,0.22);
+      font-size: 11px; letter-spacing: 0.07em;
+    }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+      .hero-right { display: none; }
+      section { padding: 72px 24px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">Sidd Lokray</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="projects.html">Projects & Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Computational Neuroscience · ML · Neuroimaging</div>
+      <h1>Decoding the <em>brain</em> with machine learning</h1>
+      <p class="hero-sub">
+        BS Neuroscience candidate at UC Riverside (4.0 GPA) with 4+ years of research across
+        MRI-based ASD classification, EEG/fMRI source modeling, and biologically constrained
+        neural networks. Building computational tools that advance our understanding of the brain.
+      </p>
+      <div class="hero-ctas">
+        <a href="projects.html" class="btn btn-primary">View research</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="orb-wrap">
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-core"><div class="orb-icon">🧠</div></div>
+        <svg class="eeg-wave" viewBox="0 0 400 56" fill="none">
+          <polyline points="0,28 30,28 45,9 55,48 65,18 75,38 85,28 110,28 125,5 135,52 145,22 155,33 165,28 400,28"
+            stroke="#9b5c52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-num">01 —</span>
+      <h2>About <em>me</em></h2>
+    </div>
+    <div class="about-text">
+      <p>
+        I'm <strong>Sidd Lokray</strong>, a Neuroscience BS candidate at UC Riverside with
+        Chancellor's Honors and a 4.0 GPA. My research spans computational neuroscience,
+        neuroimaging, and applied machine learning — with a focus on translating these tools
+        into clinical and neurotech applications.
+      </p>
+      <p>
+        I've led projects across <strong>Boston University's Computational Neuroscience &
+        Vision Lab</strong> (ASD classification via 3D CNNs), <strong>UCR's Nozari Lab</strong>
+        (EEG/fMRI source modeling, RNNs for calcium imaging), and UCR's Botany department
+        (RNA-Seq transcriptomics).
+      </p>
+      <p>
+        Outside the lab, I manage a $50,000 clinic budget at the Riverside Free Clinic,
+        counsel seniors through HICAP, and teach a peer neurobiology course. I care deeply
+        about applying science in service of underserved communities.
+      </p>
+      <div class="awards-row">
+        <span class="award-badge">🏅 Chancellor's Honors</span>
+        <span class="award-badge">🏅 Dean's Honors Every Quarter</span>
+      </div>
+      <div style="margin-top:30px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="curriculum_vitae_sl-3.pdf" class="btn btn-ghost" style="font-size:11px;">Download CV →</a>
+        <a href="https://github.com/siddlokray" target="_blank" class="btn btn-ghost" style="font-size:11px;">GitHub →</a>
+        <a href="projects.html" class="btn btn-ghost" style="font-size:11px;">Projects & Publications →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header">
+      <span class="section-num">02 —</span>
+      <h2>Let's <em>connect</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">
+          I'm open to research collaborations, graduate program conversations, and
+          opportunities at the intersection of computational neuroscience and neurotech.
+          Always happy to talk BCI, neuroimaging, or ML for neuroscience.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:siddharthlokray@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉</span> siddharthlokray@gmail.com
+          </a>
+          <a href="tel:4087969250" class="contact-link">
+            <span class="contact-link-icon">#</span> (408) 796-9250
+          </a>
+          <a href="https://github.com/siddlokray" target="_blank" class="contact-link">
+            <span class="contact-link-icon">⌥</span> github.com/siddlokray
+          </a>
+          <a href="https://doi.org/10.1101/2025.11.02.686152" target="_blank" class="contact-link">
+            <span class="contact-link-icon">∂</span> bioRxiv Preprint
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" placeholder="Your name"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" rows="5" placeholder="Research collaboration, grad school, or just hello..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:fit-content;">Send message →</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Sidd Lokray · siddharthlokray@gmail.com</div>
+    <div>Built with care · Deployed on GitHub Pages</div>
+  </footer>
+
+</body>
+</html>

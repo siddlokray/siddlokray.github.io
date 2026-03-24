@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects & Publications — Sidd Lokray</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #fdf9f7;
+      --surface:  #f7f0ed;
+      --ink:      #2e1a16;
+      --ink-2:    #7a5a54;
+      --ink-3:    #b08a84;
+      --accent:   #9b5c52;
+      --accent-l: #c49490;
+      --accent-ll:#f5e8e6;
+      --accent-d: #7a3f36;
+      --line:     rgba(155,92,82,0.15);
+      --grid:     rgba(155,92,82,0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 52px;
+      background: rgba(253,249,247,0.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-size: 17px; font-weight: 500;
+      color: var(--accent); letter-spacing: 0.01em;
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 38px; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none; color: var(--ink-2);
+      font-size: 13px; letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      position: relative; z-index: 1;
+      padding: 140px 52px 70px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink-3); text-decoration: none;
+      margin-bottom: 28px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover { color: var(--accent); }
+
+    .page-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.08; letter-spacing: -0.01em;
+      color: var(--ink); margin-bottom: 16px;
+      opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+    }
+
+    .page-title em { font-style: italic; color: var(--accent); }
+
+    .page-subtitle {
+      font-size: 15px; color: var(--ink-2); max-width: 560px; line-height: 1.8;
+      opacity: 0; animation: fadeUp 0.7s 0.25s forwards;
+    }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; padding: 80px 52px; }
+
+    .section-header { display: flex; align-items: baseline; gap: 18px; margin-bottom: 48px; }
+
+    .section-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-l); letter-spacing: 0.1em; }
+
+    h2 { font-family: 'Lora', serif; font-size: clamp(26px, 3vw, 38px); color: var(--ink); letter-spacing: -0.01em; }
+    h2 em { font-style: italic; color: var(--accent); }
+
+    /* ── PROJECTS ── */
+    .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+
+    .project-card {
+      background: var(--bg);
+      padding: 32px; border: 1px solid var(--line); border-radius: 10px;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0; animation: fadeUp 0.6s forwards;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(155,92,82,0.1);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-l));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .project-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+
+    .project-title { font-family: 'Lora', serif; font-size: 19px; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
+
+    .project-desc { font-size: 12px; color: var(--ink-2); line-height: 1.75; margin-bottom: 18px; }
+
+    .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+
+    .tech-pill {
+      font-size: 10px; padding: 3px 9px;
+      background: var(--accent-ll); color: var(--accent-d);
+      border-radius: 20px; letter-spacing: 0.04em;
+      border: 1px solid var(--line);
+    }
+
+    .project-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; text-decoration: none; color: var(--accent);
+      letter-spacing: 0.08em; text-transform: uppercase; transition: gap 0.2s;
+    }
+
+    .project-link:hover { gap: 9px; }
+
+    /* ── PUBLICATIONS ── */
+    #publications { background: var(--surface); }
+
+    .pub-list { display: flex; flex-direction: column; gap: 14px; max-width: 900px; }
+
+    .pub-card {
+      background: var(--bg); border: 1px solid var(--line);
+      padding: 26px 30px; border-radius: 10px;
+      opacity: 0; animation: fadeUp 0.6s forwards;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pub-card:hover { border-color: var(--accent-l); box-shadow: 0 6px 24px rgba(155,92,82,0.07); }
+
+    .pub-type { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 9px; }
+
+    .pub-title { font-family: 'Lora', serif; font-size: 16px; color: var(--ink); line-height: 1.4; margin-bottom: 8px; }
+
+    .pub-authors { font-size: 12px; color: var(--ink-2); margin-bottom: 10px; }
+    .pub-authors strong { color: var(--ink); }
+
+    .pub-doi {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; color: var(--accent); text-decoration: none;
+      letter-spacing: 0.05em; transition: gap 0.2s;
+    }
+    .pub-doi:hover { gap: 9px; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--ink); border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 20px 52px; display: flex; justify-content: space-between;
+      align-items: center; color: rgba(255,255,255,0.22);
+      font-size: 11px; letter-spacing: 0.07em;
+    }
+
+    footer a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--accent-l); }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .page-header { padding: 110px 24px 52px; }
+      section { padding: 60px 24px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">Sidd Lokray</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" class="active">Projects & Publications</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <a href="index.html" class="back-link">← Back to home</a>
+    <h1 class="page-title">Projects &amp; <em>Publications</em></h1>
+    <p class="page-subtitle">Research spanning MRI-based ASD classification, EEG/fMRI source modeling, biologically constrained neural networks, and transcriptomics.</p>
+  </div>
+
+  <!-- RESEARCH PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-num">01 —</span>
+      <h2>Research <em>projects</em></h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card" style="animation-delay:0.1s">
+        <div class="project-tag">Neuroimaging · ASD · BU</div>
+        <div class="project-title">ASD Classification via 3D CNNs</div>
+        <p class="project-desc">Built end-to-end MRI preprocessing pipelines across 251 anatomical scans. Trained 3D CNNs on structural MRI achieving 80.64% ASD classification accuracy. Ensembled models to identify macrostructural changes across ASD severity levels.</p>
+        <div class="project-tech">
+          <span class="tech-pill">FreeSurfer</span><span class="tech-pill">FSL</span>
+          <span class="tech-pill">TensorFlow</span><span class="tech-pill">3D CNNs</span>
+        </div>
+        <a href="https://doi.org/10.1101/2025.11.02.686152" target="_blank" class="project-link">View preprint →</a>
+      </div>
+
+      <div class="project-card" style="animation-delay:0.2s">
+        <div class="project-tag">EEG · fMRI · Inverse Modeling</div>
+        <div class="project-title">Simultaneous EEG–fMRI Source Localization</div>
+        <p class="project-desc">Leading forward modeling to simulate scalp EEG from intracerebral current sources. Evaluated eLORETA for inverse modeling and developing a novel simultaneous EEG-fMRI method to improve source localization accuracy.</p>
+        <div class="project-tech">
+          <span class="tech-pill">MNE-Python</span><span class="tech-pill">eLORETA</span>
+          <span class="tech-pill">fMRI</span><span class="tech-pill">Python</span>
+        </div>
+        <a href="index.html#contact" class="project-link">Inquire →</a>
+      </div>
+
+      <div class="project-card" style="animation-delay:0.3s">
+        <div class="project-tag">RNN · Calcium Imaging · UCR</div>
+        <div class="project-title">Biologically Constrained RNNs for Mouse V1</div>
+        <p class="project-desc">Trained biologically constrained RNNs on mouse V1 calcium imaging data achieving 71% decodability comparable to real calcium traces. Applied dimensionality reduction to investigate ACC-to-V1 circuit connectivity.</p>
+        <div class="project-tech">
+          <span class="tech-pill">RNNs</span><span class="tech-pill">Python</span>
+          <span class="tech-pill">scikit-learn</span><span class="tech-pill">Dim. Reduction</span>
+        </div>
+        <a href="#publications" class="project-link">See poster →</a>
+      </div>
+
+      <div class="project-card" style="animation-delay:0.4s">
+        <div class="project-tag">White Matter · Atlas Segmentation</div>
+        <div class="project-title">Julich Atlas Deep / Superficial Parcellation</div>
+        <p class="project-desc">Developed novel algorithms to split cortical parcellations into superficial and deep layers. Created white matter segmentation pipelines using neighboring-region-based Julich atlas parcellation techniques.</p>
+        <div class="project-tech">
+          <span class="tech-pill">FreeSurfer</span><span class="tech-pill">FSL</span><span class="tech-pill">Python</span>
+        </div>
+        <a href="#publications" class="project-link">In progress →</a>
+      </div>
+
+      <div class="project-card" style="animation-delay:0.5s">
+        <div class="project-tag">Genomics · RNA-Seq · UCR</div>
+        <div class="project-title">RNA-Seq Transcriptomic Analysis</div>
+        <p class="project-desc">Large-scale RNA-Seq analysis using systemPipeR and DESeq2 for differential gene expression. Functional Enrichment Analysis to identify biologically relevant pathways and small molecule–target interactions.</p>
+        <div class="project-tech">
+          <span class="tech-pill">systemPipeR</span><span class="tech-pill">DESeq2</span>
+          <span class="tech-pill">R</span><span class="tech-pill">FEA</span>
+        </div>
+        <a href="index.html#contact" class="project-link">Inquire →</a>
+      </div>
+
+      <div class="project-card" style="animation-delay:0.6s">
+        <div class="project-tag">ASD · Phenotyping · BU</div>
+        <div class="project-title">ASD Structural Heterogeneity Mapping</div>
+        <p class="project-desc">Correlated structural MRI findings with functional networks and SRS scores to enable ASD diagnostic subtyping. Identified left hemisphere, frontal-temporal lobe, and default mode network as dominant ASD-affected regions.</p>
+        <div class="project-tech">
+          <span class="tech-pill">SRS Scoring</span><span class="tech-pill">fMRI</span><span class="tech-pill">Ensembling</span>
+        </div>
+        <a href="#publications" class="project-link">In progress →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="section-header">
+      <span class="section-num">02 —</span>
+      <h2>Publications &amp; <em>presentations</em></h2>
+    </div>
+    <div class="pub-list">
+
+      <div class="pub-card" style="animation-delay:0.1s">
+        <div class="pub-type">Preprint · bioRxiv · First Author</div>
+        <div class="pub-title">Structural changes in autism reflect atypical brain network organization and phenotypical heterogeneity: a hybrid deep network approach</div>
+        <div class="pub-authors"><strong>S. Lokray</strong>, A. Yazdanbakhsh MD PhD, B. Zikopoulos PhD</div>
+        <a href="https://doi.org/10.1101/2025.11.02.686152" target="_blank" class="pub-doi">doi.org/10.1101/2025.11.02.686152 →</a>
+      </div>
+
+      <div class="pub-card" style="animation-delay:0.2s">
+        <div class="pub-type">Manuscript · In Progress · First Author</div>
+        <div class="pub-title">Mapping Structural Heterogeneity in Autism Spectrum Disorder Across Cytoarchitectonic Types and Functional Networks</div>
+        <div class="pub-authors"><strong>S. Lokray</strong>, A. Yazdanbakhsh MD PhD, B. Zikopoulos PhD</div>
+      </div>
+
+      <div class="pub-card" style="animation-delay:0.3s">
+        <div class="pub-type">Poster · Submitted</div>
+        <div class="pub-title">Decoding visual stimulus information from RNN-predicted V1 activity in calcium imaging data</div>
+        <div class="pub-authors"><strong>S. Lokray</strong>, E. Nozari PhD</div>
+      </div>
+
+      <div class="pub-card" style="animation-delay:0.4s">
+        <div class="pub-type">Poster · In Progress</div>
+        <div class="pub-title">White matter segmentation based on neighboring Julich regions</div>
+        <div class="pub-authors"><strong>S. Lokray</strong>, A. Yazdanbakhsh MD PhD, B. Zikopoulos PhD</div>
+      </div>
+
+      <div class="pub-card" style="animation-delay:0.5s">
+        <div class="pub-type">Poster · In Progress</div>
+        <div class="pub-title">Superficial and deep segmentation of the Julich atlas</div>
+        <div class="pub-authors"><strong>S. Lokray</strong>, A. Yazdanbakhsh MD PhD, B. Zikopoulos PhD</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Sidd Lokray · siddharthlokray@gmail.com</div>
+    <div><a href="index.html">← Back to home</a></div>
+  </footer>
+
+  <script>
+    const fadeEls = document.querySelectorAll('.project-card, .pub-card');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+      });
+    }, { threshold: 0.08 });
+    fadeEls.forEach(el => {
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      obs.observe(el);
+    });
+  </script>
+
+</body>
+</html>
